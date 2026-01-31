@@ -133,10 +133,11 @@ function renderTable() {
         return;
     }
     
-    productsToShow.forEach(product => {
+    productsToShow.forEach((product, index) => {
         // Dòng sản phẩm chính
         const row = document.createElement('tr');
-        row.className = 'product-row';
+        // Thêm class even-row hoặc odd-row dựa trên index (bỏ qua description-row)
+        row.className = `product-row ${index % 2 === 0 ? 'even-row' : 'odd-row'}`;
         row.innerHTML = `
             <td>${escapeHtml(product.title)}</td>
             <td class="image-cell">
